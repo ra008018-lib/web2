@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Programa Lados de um Triangulo</title>
+
+    
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+</head>
+
+
+<body>
+
+    <div class="container mt-5">
+
+        <div class="row align-items-center">
+
+
+            
+            <div class="col-md-4 text-center">
+
+                <img
+                    src="imagens/images.jpg"
+                    class="img-fluid"
+                    alt="Imagem de programacao"
+                >
+
+            </div>
+
+
+    
+            <div class="col-md-8">
+
+
+                <h1 class="text-center mb-4">
+
+                    Programa Lados de um Triangulo
+
+                </h1>
+
+
+                
+                <div class="mb-3">
+
+                    <label for="ladoA">
+
+                        Lado A:
+
+                    </label>
+
+                    <input
+                        type="number"
+                        id="ladoA"
+                        class="form-control"
+                    >
+
+                </div>
+
+
+                
+                <div class="mb-3">
+
+                    <label for="ladoB">
+
+                        Lado B:
+
+                    </label>
+
+                    <input
+                        type="number"
+                        id="ladoB"
+                        class="form-control"
+                    >
+
+                </div>
+
+
+                
+                <div class="mb-3">
+
+                    <label for="ladoC">
+
+                        Lado C:
+
+                    </label>
+
+                    <input
+                        type="number"
+                        id="ladoC"
+                        class="form-control"
+                    >
+
+                </div>
+
+
+                
+                <button
+                    class="btn btn-primary"
+                    onclick="verificarLados()"
+                >
+
+                    Verificar Lados
+
+                </button>
+
+
+                
+                <div
+                    id="resultado"
+                    class="mt-4"
+                >
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function verificarLados() {
+
+            let ladoA = Number(
+                document.getElementById("ladoA").value
+            );
+
+            let ladoB = Number(
+                document.getElementById("ladoB").value
+            );
+
+            let ladoC = Number(
+                document.getElementById("ladoC").value
+            );
+
+            let resultado = document.getElementById("resultado");
+
+
+            
+
+            if (
+                ladoA < ladoB + ladoC &&
+                ladoB < ladoA + ladoC &&
+                ladoC < ladoA + ladoB
+            ) {
+
+                
+
+                if (
+                    ladoA == ladoB &&
+                    ladoB == ladoC
+                ) {
+
+                    resultado.innerHTML =
+                        "<h3>Lados podem formar um triangulo</h3>" +
+                        "<h3>Tipo: Equilatero</h3>";
+
+                }
+
+
+                
+
+                else if (
+                    ladoA == ladoB ||
+                    ladoA == ladoC ||
+                    ladoB == ladoC
+                ) {
+
+                    resultado.innerHTML =
+                        "<h3>Lados podem formar um triangulo</h3>" +
+                        "<h3>Tipo: Isosceles</h3>";
+
+                }
+
+
+                
+
+                else {
+
+                    resultado.innerHTML =
+                        "<h3>Lados podem formar um triangulo</h3>" +
+                        "<h3>Tipo: Escaleno</h3>";
+
+                }
+
+            }
+
+
+            
+
+            else {
+
+                resultado.innerHTML =
+                    "<h3>Lados nao podem formar um triangulo</h3>";
+
+            }
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
