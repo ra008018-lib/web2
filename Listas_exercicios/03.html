@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lan House JS</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+
+<body>
+
+    <div class="container mt-4">
+
+        <h1>Lan House JS</h1>
+
+        <div class="mb-3">
+            <label for="inValor" class="form-label">
+                Valor por 15min de Uso R$:
+            </label>
+
+            <input type="number" class="form-control" id="inValor" step="0.01">
+        </div>
+
+        <div class="mb-3">
+            <label for="inTempo" class="form-label">
+                Tempo de Uso do Cliente:
+            </label>
+
+            <input type="number" class="form-control" id="inTempo">
+        </div>
+
+        <button class="btn btn-primary" id="btCalcular">
+            Calcular Valor a Pagar
+        </button>
+
+        <h4 class="mt-4" id="outValor"></h4>
+
+    </div>
+
+
+    <script>
+
+        const btCalcular = document.getElementById("btCalcular")
+
+        btCalcular.addEventListener("click", function () {
+
+            const valor15 = Number(
+                document.getElementById("inValor").value
+            )
+
+            const tempo = Number(
+                document.getElementById("inTempo").value
+            )
+
+            const periodos = Math.ceil(tempo / 15)
+
+            const valorPagar = periodos * valor15
+
+            document.getElementById("outValor").textContent =
+                "Valor a Pagar R$: " + valorPagar.toFixed(2)
+
+        })
+
+    </script>
+
+</body>
+
+</html>
